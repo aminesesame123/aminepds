@@ -160,9 +160,13 @@ export class Navbar {
       } catch (e) {
         // Fallback: decode token manually if profiled load fails (common with manual tokens)
         const token = localStorage.getItem('access_token');
-        if (token) {
-          const payload = JSON.parse(atob(token.split('.')[1]));
-          this.userName = payload.preferred_username || payload.name || 'Utilisateur';
+        if (token && token.split('.').length === 3) {
+          try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            this.userName = payload.preferred_username || payload.name || 'Utilisateur';
+          } catch (err) {
+            this.userName = 'Utilisateur';
+          }
         }
       }
     }

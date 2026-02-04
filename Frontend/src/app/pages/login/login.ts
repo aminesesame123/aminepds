@@ -119,11 +119,11 @@ export class Login {
 
     this.http.post<any>(environment.apiBaseUrl + '/auth/login', this.credentials).subscribe({
       next: (response) => {
-        localStorage.setItem('access_token', response.accessToken);
-        localStorage.setItem('refresh_token', response.refreshToken);
+        localStorage.setItem('access_token', response.access_token);
+        localStorage.setItem('refresh_token', response.refresh_token);
 
         // Decode roles to redirect accordingly
-        const payload = this.decodeToken(response.accessToken);
+        const payload = this.decodeToken(response.access_token);
         const roles = payload.realm_access?.roles || [];
 
         let targetUrl = '/dashboard';
